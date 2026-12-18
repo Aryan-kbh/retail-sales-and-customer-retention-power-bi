@@ -1,0 +1,2 @@
+Microsoft TOM loaded 8 tables and 6 relationships
+TMDL round trip 8

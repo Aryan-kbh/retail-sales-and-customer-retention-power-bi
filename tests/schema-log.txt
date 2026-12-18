@@ -1,0 +1,5 @@
+62 schema documents checked, errors 0
+Theme PASS
+Embedded rows, keys, relationship directions PASS
+DAX references PASS
+4 pages, 52 containers, 69 bindings, resources, links and layout PASS

@@ -1,0 +1,9 @@
+0 ['£8,590,689.43', '+2.19%', '17,407', '£510.01'] []
+1 ['£286,989.56', '3.23%', '2.57%', '2.38%'] []
+2 ['1,774', '1,040', '58.62%', '734'] []
+3 ['1,774', '60.04%', '58.62%', '−1.42 pp'] []
+Empty combinations: 0
+Empty combinations: 0
+Empty combinations: 1
+Empty combinations: 1
+Preview navigation, synced filters, totals, focus, reset PASS
