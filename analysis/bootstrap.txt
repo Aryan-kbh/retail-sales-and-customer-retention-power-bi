@@ -1,0 +1,1 @@
+Brier reduction vs depth, 95% paired percentile interval [4.94677477e-05 7.57702299e-03]
