@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Loom | Retail review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d9e3e6;color:#102f45;font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{width:1600px;height:900px;background:#edf2f3;margin:auto;position:relative;transform-origin:top left}section,header,nav,article,aside,.filters{position:absolute;background:white}header,aside{background:#102f45;color:white}header{font-weight:bold;font-size:17px;letter-spacing:2px;display:flex;align-items:center;padding-left:22px}header b{font-size:23px;margin-right:28px;letter-spacing:4px}header span{color:#a9ddda;margin-left:auto;margin-right:23px}nav{display:flex;gap:4px;background:transparent}button,select{font:inherit;color:inherit;background:white;border:none;cursor:pointer}button{flex:1;font-size:18px;font-weight:600}button:not(.active):hover,select:hover{background:#d8e9e9}.active{background:#006862;color:white}h1{margin:0;font-size:37px;letter-spacing:-.8px;line-height:50px}small{font-size:15px;letter-spacing:1.55px;font-weight:bold;color:#526677;line-height:28px}article{background:transparent}section{padding:18px 22px}section.k{padding:16px 24px}h2{font-size:20px;margin:0;font-weight:600;letter-spacing:-.25px}.k h2{font-size:17px;font-weight:500;letter-spacing:.1px}.k strong{display:block;font-size:38px;line-height:57px;letter-spacing:-.65px}.filters{padding:9px 16px;font-weight:600;font-size:15px;color:#526677}select{font-weight:500;font-size:19px;color:#102f45;width:100%;margin-top:5px;height:33px}svg{display:block;overflow:visible;margin-top:8px}svg text{font:16px 'Segoe UI',Arial;fill:#41596b}svg .value{font-weight:bold;fill:#102f45}table{width:100%;border-collapse:collapse;font-size:16px;text-align:right;margin-top:12px}th,td{padding:6px 9px;border-bottom:1px solid #dfe8eb;white-space:nowrap}th{background:#e4eef0;font-size:15px}th:first-child,td:first-child{text-align:left}tr:last-child{font-weight:bold;border-top:2px solid #9aafb7}aside{padding:24px 28px}aside small{color:#a9ddda}h3{margin:12px 0 10px;font-size:25px}p{font-size:20px;line-height:1.45;margin:0}footer{position:absolute;bottom:5px;left:32px;font-size:12px;letter-spacing:.7px;color:#526677;width:1536px}footer span{float:right}#toolbar{background:#102f45;color:white;padding:10px 2vw;font-size:14px;display:flex;align-items:center;gap:20px}#toolbar button{font-size:14px;color:#102f45;flex:0 0 135px;padding:8px;margin-left:auto}#wrap{overflow:hidden}#tip{position:fixed;z-index:5;pointer-events:none;background:#102f45;color:white;padding:10px;font-size:16px;box-shadow:0 2px 6px #0002}g[data-val]{cursor:pointer}g[data-val]:hover{opacity:.72}
+@media print{#toolbar{display:none}main{zoom:1!important}}
+</style>
+<body><div id="toolbar">Interactive HTML preview  ·  Select chart marks to focus a group. Select again to clear.  ·  Full-sample notes stay fixed.<button onclick="reset()">Clear filters</button></div><div id="wrap"><main></main></div><div id="tip" hidden></div>
+<script>
+const [pages,trade,cohort]=DATA_HERE;
+const $=s=>document.querySelector(s),root=$('main'),tip=$('#tip'),palette=['#006862','#37608f','#984419'],month='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov'.split(' '),lists={Month:month,Market:['Australia','France','Germany','Ireland','Netherlands','Other','UK'],Depth:['1 day','2 days','3+ days'],Band:['Under 30%','30 to <50%','50 to <70%','70% or more'],Identity:['Identified','Unlinked']};
+let page=0,filters={},focus=null;
+function reset(){filters={};focus=null;render()}
+function go(i){page=i;focus=null;render()}
+function set(k,v){filters[k]=v;focus=null;render()}
+function select(k,v){focus=focus&&focus[1]===v&&focus[0]===k?null:[k,v];render()}
+function metrics(d){
+ if(!d.length)return {};
+ const sum=(k,r=d)=>r.reduce((a,b)=>a+b[k],0),div=(a,b)=>b?a/b:null;
+ if(page>1){let n=sum('Buyers'),q=sum('Events'),e=sum('Predicted')/1000000;
+ return {'Q1 buyers':n,'Q2 buyers':q,'Repeat rate':q/n,'No repeat':n-q,'Two months':sum('Brief')/n,'Six months':sum('Long')/n,'Predicted rate':e/n,'Calibration gap':100*(q-e)/n}}
+ let a={};
+ for(let y of [2010,2011]){let r=d.filter(x=>x.Year===y),g=sum('Gross',r)/100,c=sum('Credits',r)/100,o=sum('Orders',r);
+ for(let [k,v] of Object.entries({Gross:g,Credits:c,Net:g-c,Orders:o,Basket:div(g,o),'Credit rate':div(c,g)}))a[k+' '+y]=r.length?v:null}
+ a['Net change']=a['Net 2011']-a['Net 2010'];a['Net growth']=div(a['Net change'],a['Net 2010']);
+ a.Reversal=d.some(x=>x.Year===2011)?sum('Pair')/100:null;a['Adjusted rate']=div(a['Credits 2011']-a.Reversal,a['Gross 2011']-a.Reversal);
+ a['Rate shift']=a['Credit rate 2011']==null||a['Credit rate 2010']==null?null:100*(a['Credit rate 2011']-a['Credit rate 2010']);return a
+}
+const isRate=k=>/rate|months|growth/.test(k),isPP=k=>/gap|shift/.test(k),cash=k=>/Net |Gross|Basket|Reversal|Credits/.test(k)&&!isRate(k);
+function fmt(k,v,short=false){
+ if(v==null||!isFinite(v))return '·';
+ let ab=Math.abs(v),sign=v<0?'−':v>0&&(/growth|gap|shift|change/.test(k))?'+':'';
+ let unit=short&&cash(k)&&ab>=1000000?1e6:short&&cash(k)&&ab>=1000?1000:1;
+ return sign+(cash(k)?'£':'')+(ab*(isRate(k)?100:1)/unit).toLocaleString('en-GB',{minimumFractionDigits:short?0:cash(k)||isPP(k)||isRate(k)?2:0,maximumFractionDigits:short&&!isPP(k)?1:2})+(unit===1e6?'m':unit===1000?'k':'')+(isRate(k)?'%':isPP(k)?' pp':'')
+}
+function add(tag,x,y,w,h,body,cl=''){let el=document.createElement(tag);el.className=cl;el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';el.innerHTML=body;root.appendChild(el)}
+const text=(x,y,t,align='start',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+cl+'">'+t+'</text>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'"/>',line=(x,y,u,v,c='#dbe5e8',w=1)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+function group(k,val,desc,marks){return '<g data-key="'+k+'" data-val="'+val+'" data-desc="'+desc+'" opacity="'+(focus&&focus[0]===k&&focus[1]!==val?.35:1)+'">'+marks+'</g>'}
+function groups(data,k){return lists[k].map(a=>[a,metrics(data.filter(d=>d[k]===a))]).filter(r=>Object.keys(r[1]).length)}
+function graph(spec,data,w){
+ let [type,t,k,ys]=spec,r=groups(data,k),s='',key=ys[0],all=r.flatMap(x=>ys.map(y=>x[1][y])).filter(Number.isFinite);
+ if(!all.length)return '<p style="margin-top:60px">No observations in this selection.</p>';
+ let hi=Math.max(...all,0)||1,lo=Math.min(...all,0);
+ if(type==='clusteredBarChart'){
+ if(k==='Market')r.sort((a,b)=>b[1][key]-a[1][key]);
+ let y=220/r.length,scale=(w-270)/(hi-lo),zero=148-lo*scale;
+ s+=line(zero,5,zero,231,'#91a7af');
+ r.forEach(([a,m],i)=>{let v=m[key],cy=8+y*(i+.5),end=zero+v*scale,h=Math.min(28,y*.58);
+ if(v==null){s+=text(0,cy+5,a+'  ·');return} s+=group(k,a,a+' • '+key+'  '+fmt(key,v),text(0,cy+5,a)+rect(Math.min(end,zero),cy-h/2,Math.max(1,Math.abs(end-zero)),h,v<0?palette[2]:palette[0])+text(v<0?zero+8:end+8,cy+5,fmt(key,v,true),'start','value'))})
+ }else{
+ let x0=78,step=(w-104)/r.length,top=45,base=203;
+ hi=isRate(key)&&page>1?1:hi*1.12;
+ if(type==='lineChart'&&page===1)hi=Math.ceil(Math.max(.04,hi)*25)/25; if(type==='lineChart'&&page===0){let a=hi>800000?400000:hi>100000?100000:hi>10000?10000:1000;hi=Math.ceil(hi/a)*a}
+ let pos=v=>base-(base-top)*(v-lo)/(hi-lo);
+ for(let j=0;j<=4;j++){let v=lo+j*(hi-lo)/4,y=pos(v);s+=line(x0,y,w-6,y)+text(x0-10,y+5,fmt(key,v,true),'end')}
+ r.forEach(([a,m],i)=>s+=text(x0+(i+.5)*step,229,a,'middle'));
+ ys.forEach((field,j)=>{let c=palette[j],cx=x0+222*j;
+ s+=rect(cx,6,13,13,c)+text(cx+21,19,field);
+ let last=null;
+ r.forEach(([a,m],i)=>{let v=m[field],x=x0+(i+.5)*step,y=pos(v),mark='';
+ if(v==null)return;
+ if(type==='lineChart'){
+ if(last)s+=line(...last,x,y,c,3).replace('/>',j?'stroke-dasharray="7 4"/>':'/>');
+ last=[x,y];mark=j?rect(x-4,y-4,8,8,c):'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';
+ }else{let bw=step*.72/ys.length,mx=x+(j-ys.length/2)*bw;mark=rect(mx+2,y,bw-4,base-y,c)+text(mx+bw/2,y-6,fmt(field,v,true),'middle','value')}
+ s+=group(k,a,a+' • '+field+'  '+fmt(field,v),mark)})})
+ }
+ return '<svg width="'+w+'" height="238">'+s+'</svg>'
+}
+function render(){
+ tip.hidden=true;root.innerHTML='';
+ let [pn,title,scope,cards,l,r,table,headline,note]=pages[page],keys=['Market',page<2?'Month':'Depth'];
+ let base=(page<2?trade:cohort).filter(d=>keys.every(k=>!filters[k]||d[k]===filters[k]));
+ let cut=k=>focus&&focus[0]!==k?base.filter(d=>d[focus[0]]===focus[1]):base;
+ let m=metrics(cut(''));
+ add('header',32,20,576,54,'<b>LOOM</b>COMMERCIAL ANALYTICS <span>0'+(page+1)+'</span>');
+ add('nav',620,20,948,54,pages.map((v,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+v[0]+'</button>').join(''));
+ add('article',32,86,940,84,'<h1>'+title+'</h1><small>'+scope+(focus?'   /   '+focus[1]:'')+'</small>');
+ keys.forEach((k,i)=>add('div',988+i*296,88,284,78,'<label>'+k+'<select aria-label="'+k+'" onchange="set(this.getAttribute(\'aria-label\'),this.value)"><option value="">All</option>'+lists[k].map(v=>'<option '+(filters[k]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>','filters'));
+ cards.forEach((k,i)=>add('section',32+i*388,184,372,110,'<h2>'+k+'</h2><strong>'+fmt(k,m[k])+'</strong>',i?'k':'k active'));
+ [l,r].forEach((spec,i)=>add('section',i?948:32,310,i?620:900,302,'<h2>'+spec[1]+'</h2>'+graph(spec,cut(spec[2]),i?576:856)));
+ let [caption,k,fields]=table,rows=groups(cut(k),k);rows.push(['Total',metrics(cut(k))]);
+ add('section',32,628,1010,246,'<h2>'+caption+'</h2><table><tr>'+[k,...fields].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(([a,o])=>'<tr><td>'+a+'</td>'+fields.map(n=>'<td>'+fmt(n,o[n])+'</td>').join('')+'</tr>').join('')+'</table>');
+ add('aside',1058,628,510,246,'<small>FULL SAMPLE &nbsp; / &nbsp; DECISION NOTE</small><h3>'+headline+'</h3><p>'+note+'</p>');
+ root.insertAdjacentHTML('beforeend','<footer>DATA-DRIVEN HTML MOCKUP &nbsp; / &nbsp; UCI ONLINE RETAIL II &nbsp; / &nbsp; D. CHEN &nbsp; / &nbsp; CC BY 4.0 <span>LOOM &nbsp; / &nbsp; HISTORICAL CASE STUDY</span></footer>');
+ root.querySelectorAll('g[data-val]').forEach(g=>{g.onclick=()=>select(g.dataset.key,g.dataset.val);g.onmousemove=e=>{tip.innerText=g.dataset.desc;tip.hidden=false;tip.style.left=Math.max(0,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+10))+'px';tip.style.top=e.clientY-45+'px'};g.onmouseleave=()=>tip.hidden=true})
+}
+function resize(){let z=Math.min(1,innerWidth/1600);root.style.transform='scale('+z+')';$('#wrap').style.height=900*z+'px'}
+onresize=resize;resize();render();
+</script></body></html>
