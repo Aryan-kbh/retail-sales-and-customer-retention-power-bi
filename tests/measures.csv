@@ -1,0 +1,32 @@
+measure,expected unfiltered,Desktop
+Gross 2011,8877678.99,Pending
+Credits 2011,286989.56,Pending
+Orders 2011,17407.0,Pending
+Net 2011,8590689.43,Pending
+Credit rate 2011,0.0323270936382438,Pending
+Basket 2011,510.0062612742,Pending
+Gross 2010,8627810.53,Pending
+Credits 2010,221370.88,Pending
+Orders 2010,18077.0,Pending
+Net 2010,8406439.65,Pending
+Credit rate 2010,0.0256578281628073,Pending
+Basket 2010,477.2811047187034,Pending
+Net change,184249.78,Pending
+Net growth,0.0219176949661441,Pending
+Order growth,-0.03706367206948058,Pending
+Basket growth,0.06856579116993111,Pending
+Reversal,77183.6,Pending
+Adjusted rate,0.023840244293338583,Pending
+Rate shift,0.66692654754365,Pending
+Q1 buyers,1774,Pending
+Q2 buyers,1040,Pending
+By May,861,Pending
+By September,1275,Pending
+Repeat rate,0.5862457722660653,Pending
+Two months,0.48534385569334837,Pending
+Six months,0.7187147688838782,Pending
+No repeat,734,Pending
+Predicted rate,0.6004468635851183,Pending
+Calibration gap,-1.420109131905297,Pending
+Evidence,Review gap,Pending
+Trading cue,"Net gain   +£184,249.78    |    Order growth   -3.7%",Pending

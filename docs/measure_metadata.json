@@ -1,0 +1,341 @@
+[
+  [
+    {
+      "name": "Gross 2011",
+      "expression": "CALCULATE(SUM('Trade'[Gross]), 'Calendar'[Year] = 2011)/100",
+      "displayFolder": "Trading",
+      "description": "Positive merchandise lines in pounds",
+      "lineageTag": "fe6289fa-676e-5225-9411-12805210e98c",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Assess sales volume before reversals"
+  ],
+  [
+    {
+      "name": "Credits 2011",
+      "expression": "CALCULATE(SUM('Trade'[Credits]), 'Calendar'[Year] = 2011)/100",
+      "displayFolder": "Trading",
+      "description": "Magnitude of negative merchandise lines in pounds",
+      "lineageTag": "9b9d2525-6360-552a-a8f1-8f0608fc69bd",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Investigate unusually large cancellations"
+  ],
+  [
+    {
+      "name": "Orders 2011",
+      "expression": "CALCULATE(SUM('Trade'[Orders]), 'Calendar'[Year] = 2011)",
+      "displayFolder": "Trading",
+      "description": "Distinct positive invoices",
+      "lineageTag": "7f7a8676-4c6d-5c92-95a0-857d36e6e25f",
+      "formatString": "#,0"
+    },
+    "Plan order handling capacity"
+  ],
+  [
+    {
+      "name": "Net 2011",
+      "expression": "[Gross 2011] - [Credits 2011]",
+      "displayFolder": "Trading",
+      "description": "Gross less credits in the posting period",
+      "lineageTag": "9f68ab43-65de-574b-a85c-222caa07d19e",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Locate growth or contraction"
+  ],
+  [
+    {
+      "name": "Credit rate 2011",
+      "expression": "DIVIDE([Credits 2011], [Gross 2011])",
+      "displayFolder": "Quality",
+      "description": "Credits divided by gross sales",
+      "lineageTag": "86708301-9585-502f-8303-ba3ae167cc40",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Compare reversal intensity with the same months"
+  ],
+  [
+    {
+      "name": "Basket 2011",
+      "expression": "DIVIDE([Gross 2011], [Orders 2011])",
+      "displayFolder": "Trading",
+      "description": "Gross pounds per positive invoice",
+      "lineageTag": "d3177b8f-ad31-5f18-a9e2-0e90d4ad9100",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Distinguish changes in order size from volume"
+  ],
+  [
+    {
+      "name": "Gross 2010",
+      "expression": "CALCULATE(SUM('Trade'[Gross]), 'Calendar'[Year] = 2010)/100",
+      "displayFolder": "Trading",
+      "description": "Positive merchandise lines in pounds",
+      "lineageTag": "14ad4710-0c8b-5dcf-8f16-f31084e0d78d",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Assess sales volume before reversals"
+  ],
+  [
+    {
+      "name": "Credits 2010",
+      "expression": "CALCULATE(SUM('Trade'[Credits]), 'Calendar'[Year] = 2010)/100",
+      "displayFolder": "Trading",
+      "description": "Magnitude of negative merchandise lines in pounds",
+      "lineageTag": "63928e92-1675-5294-9c7a-9ec636664c59",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Investigate unusually large cancellations"
+  ],
+  [
+    {
+      "name": "Orders 2010",
+      "expression": "CALCULATE(SUM('Trade'[Orders]), 'Calendar'[Year] = 2010)",
+      "displayFolder": "Trading",
+      "description": "Distinct positive invoices",
+      "lineageTag": "c7320bad-6e17-5e79-99de-8c2a09ae4fae",
+      "formatString": "#,0"
+    },
+    "Plan order handling capacity"
+  ],
+  [
+    {
+      "name": "Net 2010",
+      "expression": "[Gross 2010] - [Credits 2010]",
+      "displayFolder": "Trading",
+      "description": "Gross less credits in the posting period",
+      "lineageTag": "dd640793-5864-5412-a8d2-0decf4cdb89d",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Locate growth or contraction"
+  ],
+  [
+    {
+      "name": "Credit rate 2010",
+      "expression": "DIVIDE([Credits 2010], [Gross 2010])",
+      "displayFolder": "Quality",
+      "description": "Credits divided by gross sales",
+      "lineageTag": "663a8a8d-66d2-5dc9-a8c7-9f0104d35685",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Compare reversal intensity with the same months"
+  ],
+  [
+    {
+      "name": "Basket 2010",
+      "expression": "DIVIDE([Gross 2010], [Orders 2010])",
+      "displayFolder": "Trading",
+      "description": "Gross pounds per positive invoice",
+      "lineageTag": "263a1bb1-bf3c-5230-aa77-9bc2bb9441e4",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Distinguish changes in order size from volume"
+  ],
+  [
+    {
+      "name": "Net change",
+      "expression": "IF(NOT ISBLANK([Net 2011]) || NOT ISBLANK([Net 2010]), [Net 2011] - [Net 2010])",
+      "displayFolder": "Growth",
+      "description": "Change in comparable net sales",
+      "lineageTag": "a5d7150d-7260-55cc-9540-75a67e5c325b",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Rank market contributions by pounds"
+  ],
+  [
+    {
+      "name": "Net growth",
+      "expression": "DIVIDE([Net change], [Net 2010])",
+      "displayFolder": "Growth",
+      "description": "Relative change from 2010",
+      "lineageTag": "792c4bfc-1ab6-5fa4-ba55-2363b914a1b2",
+      "formatString": "+0.00%;-0.00%;0.00%"
+    },
+    "Compare growth across markets with different scale"
+  ],
+  [
+    {
+      "name": "Order growth",
+      "expression": "DIVIDE([Orders 2011] - [Orders 2010], [Orders 2010])",
+      "displayFolder": "Growth",
+      "description": "Relative change in positive invoices",
+      "lineageTag": "b98d843e-61ee-52eb-aad3-9e4544c2e49f",
+      "formatString": "+0.00%;-0.00%;0.00%"
+    },
+    "Review order demand"
+  ],
+  [
+    {
+      "name": "Basket growth",
+      "expression": "DIVIDE([Basket 2011] - [Basket 2010], [Basket 2010])",
+      "displayFolder": "Growth",
+      "description": "Change in gross value per positive invoice",
+      "lineageTag": "a532c694-573f-50c3-a1c2-51b93957ea5a",
+      "formatString": "+0.00%;-0.00%;0.00%"
+    },
+    "Check price or mix before inferring performance"
+  ],
+  [
+    {
+      "name": "Reversal",
+      "expression": "CALCULATE(SUM('Trade'[Pair]), 'Calendar'[Year] = 2011)/100",
+      "displayFolder": "Quality",
+      "description": "Value of the January offsetting credit in scope",
+      "lineageTag": "20cd808c-2563-56f4-8b00-aab7bc90f8ed",
+      "formatString": "£#,0.00;(£#,0.00);£0.00"
+    },
+    "Trace the exception before changing policy"
+  ],
+  [
+    {
+      "name": "Adjusted rate",
+      "expression": "DIVIDE([Credits 2011] - [Reversal], [Gross 2011] - [Reversal])",
+      "displayFolder": "Quality",
+      "description": "Sensitivity excluding both legs of a matched reversal",
+      "lineageTag": "be5e7a92-e06b-5a35-99dc-db378c7a2cf8",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Separate a single event from the wider credit trend"
+  ],
+  [
+    {
+      "name": "Rate shift",
+      "expression": "IF(NOT ISBLANK([Credit rate 2011]) && NOT ISBLANK([Credit rate 2010]), 100*([Credit rate 2011] - [Credit rate 2010]))",
+      "displayFolder": "Quality",
+      "description": "Change in credit rate in percentage points",
+      "lineageTag": "4972b7f8-a89c-58cd-ba94-9c89d4b3ff80",
+      "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+    },
+    "Review markets with large movements"
+  ],
+  [
+    {
+      "name": "Q1 buyers",
+      "expression": "SUM('Cohort'[Buyers])",
+      "displayFolder": "Cohort",
+      "description": "Identified Q1 2011 buyers • Size the eligible population",
+      "lineageTag": "710251f6-a3dd-54fa-b24c-e7354f3f4416",
+      "formatString": "#,0"
+    },
+    "Size the eligible population"
+  ],
+  [
+    {
+      "name": "Q2 buyers",
+      "expression": "SUM('Cohort'[Events])",
+      "displayFolder": "Cohort",
+      "description": "Identified Q1 2011 buyers • Count buyers with any April to June purchase",
+      "lineageTag": "5fbb958e-efcb-5d4d-9f2a-db43c60b2609",
+      "formatString": "#,0"
+    },
+    "Count buyers with any April to June purchase"
+  ],
+  [
+    {
+      "name": "By May",
+      "expression": "SUM('Cohort'[Brief])",
+      "displayFolder": "Cohort",
+      "description": "Identified Q1 2011 buyers • Check shorter follow-up",
+      "lineageTag": "ad905122-2b73-597c-b7c1-c0283847703b",
+      "formatString": "#,0"
+    },
+    "Check shorter follow-up"
+  ],
+  [
+    {
+      "name": "By September",
+      "expression": "SUM('Cohort'[Long])",
+      "displayFolder": "Cohort",
+      "description": "Identified Q1 2011 buyers • Check longer follow-up",
+      "lineageTag": "64148698-fa40-5dc1-8924-b220ad6af66b",
+      "formatString": "#,0"
+    },
+    "Check longer follow-up"
+  ],
+  [
+    {
+      "name": "Repeat rate",
+      "expression": "DIVIDE([Q2 buyers], [Q1 buyers])",
+      "displayFolder": "Cohort",
+      "description": "Measure return in the next quarter as a share of the Q1 base",
+      "lineageTag": "fcd82554-e989-56ba-b2ef-068b99acac6b",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Measure return in the next quarter"
+  ],
+  [
+    {
+      "name": "Two months",
+      "expression": "DIVIDE([By May], [Q1 buyers])",
+      "displayFolder": "Cohort",
+      "description": "Assess a shorter contact window as a share of the Q1 base",
+      "lineageTag": "e1090575-8ffb-5cb7-a599-04e948c2eef6",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Assess a shorter contact window"
+  ],
+  [
+    {
+      "name": "Six months",
+      "expression": "DIVIDE([By September], [Q1 buyers])",
+      "displayFolder": "Cohort",
+      "description": "Test sensitivity to slow purchase cycles as a share of the Q1 base",
+      "lineageTag": "f78b6afb-5d9a-54fd-9e65-7efc8d707d96",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Test sensitivity to slow purchase cycles"
+  ],
+  [
+    {
+      "name": "No repeat",
+      "expression": "[Q1 buyers] - [Q2 buyers]",
+      "displayFolder": "Cohort",
+      "description": "Q1 buyers with no Q2 purchase",
+      "lineageTag": "eec0ecad-2c3e-5740-97c6-ecf2e364ef9c",
+      "formatString": "#,0"
+    },
+    "Size an experiment without calling this churn"
+  ],
+  [
+    {
+      "name": "Predicted rate",
+      "expression": "DIVIDE(SUM('Cohort'[Predicted]), [Q1 buyers]*1000000)",
+      "displayFolder": "Model",
+      "description": "Buyer-weighted average of estimated Q2 probabilities",
+      "lineageTag": "1b20928d-8726-5daf-b7d0-e7d35be9e97c",
+      "formatString": "0.00%;-0.00%;0.00%"
+    },
+    "Compare with realized repeat by band"
+  ],
+  [
+    {
+      "name": "Calibration gap",
+      "expression": "IF([Q1 buyers] > 0, 100*([Repeat rate] - [Predicted rate]))",
+      "displayFolder": "Model",
+      "description": "Actual minus predicted in percentage points",
+      "lineageTag": "2df7f09d-9f43-5f81-b0c2-482a7c8b6b89",
+      "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+    },
+    "Detect overprediction or underprediction"
+  ],
+  [
+    {
+      "name": "Evidence",
+      "expression": "SWITCH(TRUE(), ISBLANK([Q1 buyers]), \"No data\", [Q1 buyers] < 30, \"Small base\", \"Review gap\")",
+      "displayFolder": "Model",
+      "description": "Flags cells with under 30 buyers as a caution",
+      "lineageTag": "3f5667ac-8508-5884-b3d9-ccb5671a1349"
+    },
+    "Avoid decisions based on thin groups"
+  ],
+  [
+    {
+      "name": "Trading cue",
+      "expression": "IF(ISBLANK([Net change]), \"No comparable activity\", IF([Net change] >= 0, \"Net gain   +\", \"Net decline   -\") & FORMAT(ABS([Net change]), \"£#,0.00\") & \"    |    Order growth   \" & FORMAT([Order growth], \"+0.0%;-0.0%;0.0%\"))",
+      "displayFolder": "Context",
+      "description": "Net movement and order comparison for selection",
+      "lineageTag": "068a7582-7cb0-57b3-b487-68b676c3ea85"
+    },
+    "Check whether volume is supporting growth"
+  ]
+]

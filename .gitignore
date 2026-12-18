@@ -1,0 +1,15 @@
+raw/
+*.pkl
+.venv/
+__pycache__/
+.pbi/
+*.abf
+*.pbix
+*.pbit
+*.env
+.env*
+node_modules/
+.ipynb_checkpoints/
+.DS_Store
+*.tmp
+*.log

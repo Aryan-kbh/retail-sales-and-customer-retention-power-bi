@@ -1,0 +1,40 @@
+{
+  "name": "Loom",
+  "baseTheme": "CY23SU04",
+  "dataColors": [
+    "#006862",
+    "#37608F",
+    "#984419",
+    "#675381",
+    "#387A9A",
+    "#715F42"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102F45",
+  "tableAccent": "#006862",
+  "good": "#006862",
+  "bad": "#984419",
+  "neutral": "#526677",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#102F45"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#102F45"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 27,
+      "color": "#102F45"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#102F45"
+    }
+  }
+}
