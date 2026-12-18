@@ -92,4 +92,4 @@ The runner verifies the archive checksum, prepares the aggregate tables, trains 
 
 Adapted from Daqing Chen (2012), [Online Retail II](https://doi.org/10.24432/C5CG6D), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The repository includes aggregated data and excludes raw customer and invoice identifiers. See [licensing and reuse](LICENSE.md).
 
-This is a historical portfolio case developed with AI assistance for code, analysis, report definitions and documentation. No campaign was run and no financial benefit is claimed.
+This is a historical portfolio case. This is a demonstration of analytical skills using past retail transactions, rather than a live business engagement. No campaign was run and no financial benefit is claimed.
