@@ -1,0 +1,33 @@
+DEFINE
+    MEASURE 'Metrics'[Gross 2011] = CALCULATE(SUM('Trade'[Gross]), 'Calendar'[Year] = 2011)/100
+    MEASURE 'Metrics'[Credits 2011] = CALCULATE(SUM('Trade'[Credits]), 'Calendar'[Year] = 2011)/100
+    MEASURE 'Metrics'[Orders 2011] = CALCULATE(SUM('Trade'[Orders]), 'Calendar'[Year] = 2011)
+    MEASURE 'Metrics'[Net 2011] = [Gross 2011] - [Credits 2011]
+    MEASURE 'Metrics'[Credit rate 2011] = DIVIDE([Credits 2011], [Gross 2011])
+    MEASURE 'Metrics'[Basket 2011] = DIVIDE([Gross 2011], [Orders 2011])
+    MEASURE 'Metrics'[Gross 2010] = CALCULATE(SUM('Trade'[Gross]), 'Calendar'[Year] = 2010)/100
+    MEASURE 'Metrics'[Credits 2010] = CALCULATE(SUM('Trade'[Credits]), 'Calendar'[Year] = 2010)/100
+    MEASURE 'Metrics'[Orders 2010] = CALCULATE(SUM('Trade'[Orders]), 'Calendar'[Year] = 2010)
+    MEASURE 'Metrics'[Net 2010] = [Gross 2010] - [Credits 2010]
+    MEASURE 'Metrics'[Credit rate 2010] = DIVIDE([Credits 2010], [Gross 2010])
+    MEASURE 'Metrics'[Basket 2010] = DIVIDE([Gross 2010], [Orders 2010])
+    MEASURE 'Metrics'[Net change] = IF(NOT ISBLANK([Net 2011]) || NOT ISBLANK([Net 2010]), [Net 2011] - [Net 2010])
+    MEASURE 'Metrics'[Net growth] = DIVIDE([Net change], [Net 2010])
+    MEASURE 'Metrics'[Order growth] = DIVIDE([Orders 2011] - [Orders 2010], [Orders 2010])
+    MEASURE 'Metrics'[Basket growth] = DIVIDE([Basket 2011] - [Basket 2010], [Basket 2010])
+    MEASURE 'Metrics'[Reversal] = CALCULATE(SUM('Trade'[Pair]), 'Calendar'[Year] = 2011)/100
+    MEASURE 'Metrics'[Adjusted rate] = DIVIDE([Credits 2011] - [Reversal], [Gross 2011] - [Reversal])
+    MEASURE 'Metrics'[Rate shift] = IF(NOT ISBLANK([Credit rate 2011]) && NOT ISBLANK([Credit rate 2010]), 100*([Credit rate 2011] - [Credit rate 2010]))
+    MEASURE 'Metrics'[Q1 buyers] = SUM('Cohort'[Buyers])
+    MEASURE 'Metrics'[Q2 buyers] = SUM('Cohort'[Events])
+    MEASURE 'Metrics'[By May] = SUM('Cohort'[Brief])
+    MEASURE 'Metrics'[By September] = SUM('Cohort'[Long])
+    MEASURE 'Metrics'[Repeat rate] = DIVIDE([Q2 buyers], [Q1 buyers])
+    MEASURE 'Metrics'[Two months] = DIVIDE([By May], [Q1 buyers])
+    MEASURE 'Metrics'[Six months] = DIVIDE([By September], [Q1 buyers])
+    MEASURE 'Metrics'[No repeat] = [Q1 buyers] - [Q2 buyers]
+    MEASURE 'Metrics'[Predicted rate] = DIVIDE(SUM('Cohort'[Predicted]), [Q1 buyers]*1000000)
+    MEASURE 'Metrics'[Calibration gap] = IF([Q1 buyers] > 0, 100*([Repeat rate] - [Predicted rate]))
+    MEASURE 'Metrics'[Evidence] = SWITCH(TRUE(), ISBLANK([Q1 buyers]), "No data", [Q1 buyers] < 30, "Small base", "Review gap")
+    MEASURE 'Metrics'[Trading cue] = IF(ISBLANK([Net change]), "No comparable activity", IF([Net change] >= 0, "Net gain   +", "Net decline   -") & FORMAT(ABS([Net change]), "£#,0.00") & "    |    Order growth   " & FORMAT([Order growth], "+0.0%;-0.0%;0.0%"))
+EVALUATE ROW("Sales", [Net 2011], "Change", [Net change], "Repeat", [Repeat rate])
